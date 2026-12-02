@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SARISA — Cotización</title>
+<script>
+(function(){try{
+if(/[?&]nr\b/.test(location.search))return;
+var w=window.innerWidth||document.documentElement.clientWidth;
+var want=w<=600?2:(w<=960?1:0), cur=2, map=["cotizacion.html", "cotizacion-tablet.html", "cotizacion-mobile.html"];
+if(want!==cur&&map[want]){location.replace(map[want]+location.hash);}
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#006AA3}a:hover{color:#2E5BFF}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #2E5BFF;outline-offset:2px}
+@keyframes heroFade{0%{opacity:0;transform:scale(1.08)}4%{opacity:1}20%{opacity:1}26%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 30s linear infinite}
+@media (prefers-reduced-motion:reduce){.hero-slide{animation:none}.hero-slide.first{opacity:1}}
+.benefits{view-timeline:--ben block}
+@keyframes benL{from{transform:translateX(-100px)}to{transform:translateX(240px)}}
+@keyframes benR{from{transform:translateX(100px)}to{transform:translateX(-310px)}}
+@keyframes benItem{from{transform:translateY(60px) scale(.9);opacity:.6}to{transform:none;opacity:1}}
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+.ben-left{animation:benL linear both;animation-timeline:--ben;animation-range:cover 0% cover 100%}
+.ben-right{animation:benR linear both;animation-timeline:--ben;animation-range:cover 0% cover 100%}
+.ben-item{animation:benItem linear both;animation-timeline:view();animation-range:entry 60% cover 50%}
+}}
+@keyframes mmIn{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}
+.mm-panel{animation:mmIn .25s ease-in-out}
+.mm-card img{transition:transform .3s}.mm-card:hover img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.mm-panel{animation:none}}
+.cta span{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.cta span:last-child svg{transition:transform .25s ease}
+.cta:hover span:last-child svg{transform:translate(2px,-2px)}
+.cta:active span{transform:scale(.98)}
+.cta-white:hover span{background:#FDE063 !important;color:#1C3250 !important}
+.cta-ghost-inv:hover span{background:#FFFFFF1F !important;border-color:#FFFFFF !important}
+.cta-ghost:hover span{background:#FDE063 !important;border-color:#FDE063 !important;color:#1C3250 !important}
+.cta-yellow:hover span,.btn-yellow:hover{background:#F5CF3A !important}
+.btn-yellow{transition:background-color .2s}
+header[data-open="true"] .mm-pill:hover{border-color:#006AA3 !important;color:#006AA3 !important}
+header[data-open="false"] .mm-pill:hover{background:#FFFFFF1F !important;border-color:#FFFFFF !important}
+@keyframes rvIn{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.hero-in{animation:heroIn .9s cubic-bezier(.22,1,.36,1) both}
+.rv-js .rv-t{opacity:0;transform:translate3d(0,64px,0) scale(.98);filter:blur(12px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1),filter 1.1s cubic-bezier(.16,1,.3,1);transition-delay:var(--rv-d,0ms)}
+.rv-js .rv-m{opacity:0;transform:translate3d(0,80px,0);clip-path:inset(35% 0 0 0);transition:opacity .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1),clip-path 1.4s cubic-bezier(.77,0,.18,1);transition-delay:var(--rv-d,0ms)}
+.rv-js .rv-m > img,.rv-js .rv-m > video{transform:scale(1.2);transition:transform 2s cubic-bezier(.16,1,.3,1);transition-delay:var(--rv-d,0ms)}
+.rv-js .rv-t.rv-in,.rv-js .rv-m.rv-in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+.rv-js .rv-m.rv-in > img,.rv-js .rv-m.rv-in > video{transform:none}
+}
+.mm-panel .mm-card{width:200px !important;border-radius:16px !important;padding:18px !important}
+.mm-panel > div:last-child{flex-wrap:nowrap !important;gap:16px !important}
+.mm-card > span:last-child{font-size:16px !important}
+select option{background:#FFFFFF;color:#1C3250}
+/* SARISA · Tipografía final: Red Hat Display (títulos MAYÚS) + Red Hat Text (texto) */
+h1,h2,h3{font-family:'Red Hat Display','Red Hat Text',system-ui,sans-serif !important;text-transform:uppercase}
+h1{font-size:clamp(44px,5.83vw,84px) !important;font-weight:600 !important;letter-spacing:-2px !important;line-height:1 !important;max-width:16ch !important}
+h2{font-size:clamp(26px,2.64vw,38px) !important;font-weight:600 !important;letter-spacing:2px !important;line-height:1.05 !important;max-width:none !important}
+h3{font-size:22px !important;font-weight:600 !important;letter-spacing:1px !important;line-height:1.1 !important}
+span[style*="font-size: 27px"]{font-weight:500 !important}
+::selection{background:#FDE063;color:#1C3250}
+.cat-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.cat-filters{display:flex;flex-direction:column;gap:12px}
+.cat-frow{display:flex;align-items:center;gap:16px;scroll-margin-top:120px}
+.cat-fl{flex:0 0 72px;font-size:12px;font-weight:500;color:#4F667C}
+.cat-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.cat-tags{position:absolute;z-index:1;left:16px;top:16px;display:flex;gap:6px}
+.cat-mkt{font-size:12px;font-weight:600;background:#FFFFFF;color:#1C3250;border-radius:4px;padding:6px 10px}
+.cat-off[hidden]{display:none !important}
+@media (max-width:960px){.cat-side{align-items:flex-start}}
+@media (max-width:600px){.cat-frow{flex-direction:column;align-items:flex-start;gap:8px}.cat-fl{flex:none}.cat-frow .cat-chips{max-width:100%}}
+header nav[aria-label="Principal"] .mm-pill:hover,header nav[aria-label="Principal"] .mm-pill[aria-expanded="true"]{font-weight:600 !important}
+.cat-cta-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 56px;align-items:start}
+.cat-form input::placeholder,.cat-form textarea::placeholder{color:#FFFFFF99}
+.cat-form select option{color:#1C3250}
+.cat-form input:focus,.cat-form select:focus,.cat-form textarea:focus{outline:none;border-bottom-color:#FDE063 !important}
+@media (max-width:960px){.cat-cta-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cat-form{grid-template-columns:minmax(0,1fr) !important}.cat-form > div{grid-column:auto !important}}
+.lines .line{text-align:inherit}
+@media (max-width:600px){section:first-of-type[style*="padding: 120px"]{padding-top:104px !important;padding-bottom:24px !important}}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cat-card[hidden]{display:none !important}
+.cat-sec + section.cta-band{padding-top:56px !important}
+.cat-card,.cat-cta{box-shadow:0 1px 2px rgba(28,50,80,.06),0 10px 24px -14px rgba(28,50,80,.22)}
+.cat-cta[hidden]{display:none !important}
+.cat-card{transition:border-color .5s ease,transform .7s cubic-bezier(.25,.8,.25,1),box-shadow .7s cubic-bezier(.25,.8,.25,1)}
+.pl-card img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pl-card:hover img{transform:scale(1.05)}
+.pl-card span[style*="width: 36px"]{transition:background .25s,border-color .25s}
+.pl-card:hover span[style*="width: 36px"]{background:#FDE063 !important;border-color:#FDE063 !important;color:#1C3250}
+.pl-card span[style*="width: 36px"] svg{transition:transform .25s}
+.pl-card:hover span[style*="width: 36px"] svg{transform:translate(2px,-2px)}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid #8197AA;border-radius:4px;background:#FFFFFF;color:#1C3250;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.cat-chip .cat-n{font-size:12px;color:#8197AA;transition:color .25s}
+.cat-chip:hover{background:#FDE063;border-color:#FDE063;color:#004499}
+.cat-chip:hover .cat-n{color:#004499}
+.cat-chip.is-on{background:#004499;border-color:#004499;color:#FFFFFF}
+.cat-chip.is-on .cat-n{color:#FDE063}
+.cat-chip:focus-visible{outline:2px solid #2E5BFF;outline-offset:2px}
+@media (max-width:960px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cat-grid{grid-template-columns:minmax(0,1fr);gap:12px}.cat-cta{grid-column:auto !important;padding:28px 24px !important;min-height:0 !important}.cat-sec{padding:16px 20px 32px !important}.cat-chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;scrollbar-width:none}.cat-chips::-webkit-scrollbar{display:none}.cat-chip{flex:0 0 auto}}
+@keyframes embDraw{from{stroke-dasharray:0 1;opacity:0}2%{opacity:1}to{stroke-dasharray:1 0}}@keyframes embDrawC{from{stroke-dasharray:0 1;stroke-dashoffset:-0.5;opacity:0}2%{opacity:1}to{stroke-dasharray:1 0;stroke-dashoffset:0}}@keyframes embScale{from{transform:scale(.985)}to{transform:scale(1.015)}}.hero-emblem .emb-g{transform-origin:50% 50%;transform-box:fill-box;animation:embScale 3s cubic-bezier(.645,.045,.355,1) both}.hero-emblem .emb-p{stroke-dasharray:0 1;animation-name:embDraw;animation-timing-function:cubic-bezier(.645,.045,.355,1);animation-fill-mode:both}.hero-emblem .emb-c{animation-name:embDrawC}@media (prefers-reduced-motion:reduce){.hero-emblem .emb-p,.hero-emblem .emb-g{animation:none;stroke-dasharray:none;transform:none}}
+.cta-navy span,.cta-line span{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.cta-navy:hover span,.cta-line:hover span{background:#FDE063 !important;color:#004499 !important;border-color:#FDE063 !important}
+@media (max-width:600px){.cta-band{padding:72px 20px !important}}
+span[style*="backdrop-filter: blur(10px); border: 1px solid #FFFFFF99"]{color:#FFFFFF !important;transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+a:hover span[style*="backdrop-filter: blur(10px); border: 1px solid #FFFFFF99"]{background:#FDE063 !important;border-color:#FDE063 !important;color:#004499 !important;transform:scale(1.06)}
+section a[style*="border: 1px solid #D5E2EC; border-radius: 10px"]{will-change:transform;transition:border-color .5s ease,transform .7s cubic-bezier(.25,.8,.25,1),box-shadow .7s cubic-bezier(.25,.8,.25,1)}
+section a[style*="border: 1px solid #D5E2EC; border-radius: 10px"]:hover{border-color:#FDE063 !important;transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(28,50,80,.35)}
+section a[style*="border: 1px solid #D5E2EC; border-radius: 10px"] > span:first-child{transition:background-color .25s,color .25s}
+section a[style*="border: 1px solid #D5E2EC; border-radius: 10px"]:hover > span:first-child{background:#FDE063 !important;color:#004499 !important}
+a[style*="min-height: 340px"] img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+a[style*="min-height: 340px"]:hover img{transform:scale(1.05)}
+@media (max-width:600px){section[aria-label="SARISA en cifras"] .count{font-size:56px !important}}
+a[aria-label="Escríbenos por WhatsApp"]{box-shadow:0 12px 28px -8px rgba(0,30,70,.5),0 2px 6px rgba(0,30,70,.2);transition:background-color .3s ease,color .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+a[aria-label="Escríbenos por WhatsApp"] svg{stroke-width:1.2;width:26px;height:26px}
+a[aria-label="Escríbenos por WhatsApp"]:hover{background:#FDE063 !important;color:#004499 !important;transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(0,30,70,.55),0 2px 6px rgba(0,30,70,.2)}
+/* Títulos: aparición por líneas */
+.lines .line{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
+.lines .line > span{display:block;transform:translateY(150%)}
+.lines.is-in .line > span{transform:translateY(0);transition:transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d0, .35s) + var(--i, 0) * var(--st, .12s))}
+.tagline{overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+.tagline > *{transform:translateY(160%)}
+.tagline.is-in > *{transform:translateY(0);transition:transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:.2s}
+.lines.is-out .line > span{transform:translateY(-150%);transition:transform .8s cubic-bezier(.7,0,.3,1);transition-delay:calc(var(--i, 0) * .06s)}
+@media (max-width:600px){h1{font-size:clamp(28px,8vw,36px) !important;letter-spacing:-1px !important;max-width:none !important}h2{font-size:24px !important;letter-spacing:1px !important}}
+header nav[aria-label="Principal"]{align-items:center;gap:2px !important;background:#FFFFFFEB;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:8px;padding:4px 4px 4px 8px;box-shadow:0 10px 30px -14px rgba(10,23,36,.45)}
+header[data-open] nav[aria-label="Principal"] .mm-pill{border-color:transparent !important;background:transparent !important;color:#4F667C !important;font-size:13px !important;padding:10px 12px !important}
+header[data-open] nav[aria-label="Principal"] .mm-pill[aria-current]{color:#1C3250 !important}
+header[data-open] nav[aria-label="Principal"] .mm-pill:hover,header[data-open] nav[aria-label="Principal"] .mm-pill[aria-expanded="true"]{color:#1C3250 !important}
+header nav[aria-label="Principal"]{position:relative}header nav[aria-label="Principal"] .mm-pill{position:relative;z-index:1}
+.nav-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:4px;background:#FDE063;opacity:0;pointer-events:none;z-index:0;transition:left .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+@media (prefers-reduced-motion:reduce){.nav-ind{transition:opacity .2s ease}}
+header[data-open="true"] nav[aria-label="Principal"]{box-shadow:none}
+header nav[aria-label="Principal"] .nav-cta{margin-left:20px;height:40px;display:inline-flex;align-items:center;padding:0 18px;background:#FDE063;color:#1C3250;border-radius:4px;text-decoration:none;font-size:13px;font-weight:600;transition:background-color .2s}
+header nav[aria-label="Principal"] .nav-cta:hover{background:#F5CF3A;color:#1C3250}
+/* ==== Responsive · tablet ≤960 · mobile ≤600 ==== */
+.m-burger{display:none !important}
+@keyframes mIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.m-menu{animation:mIn .35s cubic-bezier(.22,1,.36,1)}
+.m-menu a{color:#1C3250}
+@media (max-width:960px){
+header nav[aria-label="Principal"],.d-lang,#mm-drop{display:none !important}
+.m-burger{display:inline-flex !important}
+header > div:first-child{padding:16px 32px !important}
+header > div:first-child img{height:44px !important}
+section,footer{padding-left:32px !important;padding-right:32px !important}
+section[style*="padding: 124px"]{padding-top:96px !important;padding-bottom:96px !important}
+section[style*="gap: 72px"]{gap:48px !important}
+section.rv[style*="height: clamp"]{height:auto !important}
+section.rv[style*="height: clamp"] > [style*="flex: 1; min-height: 0"],section.rv[style*="height: clamp"] > [style*="display: grid; flex: 1"]{flex:none !important}
+[style*="grid-template-columns: repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+[style*="grid-template-columns: repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+[style*="grid-template-columns: repeat(3"] > :nth-child(3):last-child{grid-column:span 2}
+[style*="grid-template-columns: repeat(3"] > a > img[style*="flex: 1"]{flex:none !important;height:280px}
+[style*="flex: 0 0 248px"]{flex:none !important}
+[style*="grid-template-columns: repeat(3"] > a > div[style*="flex: 1; min-height: 0"]{flex:none !important;aspect-ratio:16/10}
+[style*="grid-template-rows: repeat(2"]{grid-template-rows:none !important;grid-auto-rows:280px}
+[style*="grid-template-columns: repeat(3"][style*="grid-template-rows"] > :first-child{grid-column:span 2;grid-row:auto !important}
+[style*="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 80px"]{gap:48px 40px !important}
+[style*="grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)"]{grid-template-columns:minmax(0,1fr) !important}
+[style*="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:240px}
+[style*="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)"] > :first-child{grid-column:span 2 !important;grid-row:auto !important}
+[style*="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)"] > *{grid-row:auto !important;grid-column:auto}
+.car-search{width:200px !important}
+/* beneficios: lista estática */
+html{scroll-snap-type:none !important}
+.ben-snap{display:none !important}
+.ben-track{height:auto !important}
+.white-box{position:relative !important;height:auto !important;padding:96px 0 !important}
+.white-box > div{height:auto !important;padding:48px 40px !important}
+.white-box [style*="gap: 80px"]{grid-template-columns:minmax(0,1fr) !important;gap:48px !important}
+.white-box .ben-fade{height:auto !important;width:100%;aspect-ratio:4/3 !important;justify-self:stretch !important}
+.benefits .ben-item{opacity:1 !important}
+}
+@media (max-width:600px){
+header > div:first-child{padding:14px 20px !important;gap:12px !important}
+header > div:first-child img{height:38px !important}
+header .btn-yellow{height:40px !important;padding:0 14px !important}
+section,footer{padding-left:20px !important;padding-right:20px !important}
+section[style*="padding: 124px"],section[style*="padding: 96px"]{padding-top:72px !important;padding-bottom:72px !important}
+section[style*="gap: 72px"],section[style*="gap: 56px"],section[style*="gap: 96px"]{gap:40px !important}
+section[style*="padding: 130px 40px"],section[style*="padding: 150px 40px"]{padding-top:112px !important}
+[style*="grid-template-columns: repeat("],[style*="grid-template-columns: minmax(0"]{grid-template-columns:minmax(0,1fr) !important}
+[style*="grid-template-columns: repeat("] > *,[style*="grid-template-columns: minmax(0"] > *,[style*="grid-column: span"]{grid-column:auto !important}
+[style*="grid-template-columns: repeat(3"] > a > img[style*="flex: 1"]{height:220px}
+[style*="grid-template-columns: 160px minmax"]{grid-template-columns:minmax(0,1fr) !important;gap:8px !important}
+[style*="grid-template-columns: 88px minmax"]{grid-template-columns:56px minmax(0,1fr) !important;gap:16px !important}
+[style*="grid-template-columns: 88px minmax"] > :first-child{width:56px !important;height:56px !important}
+[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"]{grid-template-columns:36px minmax(0,1fr) 46px !important;gap:12px !important;padding-left:12px !important;padding-right:12px !important}
+[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(3),[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(4),[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(5){display:none !important}
+h1[style*="font-size: clamp(64px"]{font-size:clamp(28px,8vw,36px) !important;max-width:none !important}
+h1[style*="font-size: clamp(48px"]{font-size:clamp(28px,8vw,36px) !important;max-width:none !important}
+h2[style*="font-size: clamp(40px"]{font-size:36px !important}
+h2[style*="font-size: clamp(36px"]{font-size:32px !important}
+h2[style*="font-size: clamp(32px"]{font-size:30px !important}
+[style*="font-size: 44px"]{font-size:32px !important}
+[style*="font-size: clamp(64px, 7vw"]{font-size:56px !important}
+[style*="min-height: 560px"]{min-height:380px !important}
+[style*="min-height: 380px"]{min-height:240px !important}
+footer [style*="gap: 72px"]{gap:32px 48px !important}
+.car-search{width:auto !important;flex:1 1 auto;margin-right:0 !important}
+.white-box{padding:72px 0 !important}
+.white-box > div{padding:32px 20px !important;border-radius:10px}
+.m-menu{padding-left:20px !important;padding-right:20px !important}
+}
+@media (max-width:960px){
+.car-group > div:first-child{flex-wrap:wrap}
+.car-row > div{flex-basis:calc((100% - 16px) / 2.3) !important}
+.car-row[aria-label="Videos"] > div{flex-basis:calc((100% - 32px) / 3.3) !important}
+}
+@media (max-width:600px){
+.car-group > div:first-child > div:last-child{width:100%}
+.car-row > div,.car-row[aria-label="Videos"] > div{flex-basis:80% !important}
+.car-row[aria-label="Videos"] > div{flex-basis:62% !important}
+}
+@media (max-width:960px){
+section[aria-label="Datos de confianza"] > div{flex:1 1 40% !important}
+[style*="grid-template-columns: repeat(3"]:has(> a[style^="min-height: 0"]){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+[style*="grid-template-columns: repeat(3"]:has(> a[style^="min-height: 0"]) > :nth-child(3):last-child{grid-column:auto}
+}
+@media (max-width:600px){
+[style*="flex: 1 1 200px; min-height: 120px"]{flex:1 1 40% !important;min-height:88px !important}
+[style*="grid-template-columns: repeat(3"]:has(> a[style^="min-height: 0"]){grid-template-columns:minmax(0,1fr) !important}
+}
+@media (max-width:600px){
+[style*="grid-template-columns: minmax(0, 3fr) minmax(0, 1fr)"]{grid-template-rows:300px 88px !important;min-height:0 !important}
+[style*="grid-template-columns: minmax(0, 3fr) minmax(0, 1fr)"] > [style*="grid-template-rows: repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important}
+[style*="grid-template-columns: repeat(4"]:has(> a > span[style*="width: 56px"]){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:600px){
+[style*="flex: 1 1 180px; min-height: 110px"]{flex:1 1 40% !important;min-height:88px !important}
+}
+@media (max-width:600px){
+form[style*="flex: 0 1 520px"]{flex:1 1 100% !important;min-width:0}
+}
+
+/* Catálogo · filtros en columna lateral */
+.cat-bar{border:1px solid #D5E2EC;border-radius:10px;background:#FFFFFF;padding:24px;box-sizing:border-box}
+@media (min-width:961px){
+.cat-sec{display:grid !important;grid-template-columns:288px minmax(0,1fr);align-items:start;column-gap:32px;row-gap:0 !important}
+.cat-bar{position:sticky;top:104px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:24px}
+.cat-filters{gap:0}
+.cat-frow{flex-direction:column;align-items:stretch;gap:12px;padding:20px 0}
+.cat-frow:first-child{padding-top:0}
+.cat-frow+.cat-frow{border-top:1px solid #D5E2EC}
+.cat-fl{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.cat-chips{flex-direction:column;gap:6px}
+.cat-chip{width:100%;justify-content:space-between;height:40px;box-sizing:border-box}
+.cat-side{align-items:stretch;gap:12px;padding-top:20px;border-top:1px solid #D5E2EC}
+.cat-side .cta{display:flex !important}
+.cat-side .cta>span:first-child{flex:1;height:auto !important;min-height:46px;flex-direction:column;align-items:flex-start !important;justify-content:center;gap:2px !important;padding:8px 16px !important}
+}
+@media (max-width:960px){.cat-bar{padding:20px}}
+@media (max-width:600px){.cat-bar{padding:16px;overflow:hidden}.cat-chips{margin-right:-16px !important;padding-right:16px !important}}
+@media (max-width:600px){.cat-side{align-items:stretch !important}.cat-side .cta{display:flex !important}.cat-side .cta>span:first-child{flex:1;height:auto !important;min-height:46px;flex-direction:column;align-items:flex-start !important;justify-content:center;gap:2px !important;padding:8px 16px !important}}
+
+/* Filtros: chips compactos en línea (estilo panel de filtros) */
+.cat-chip{border-color:#F2F7FB;background:#F2F7FB;height:38px;padding:0 14px;gap:6px}
+.cat-chip:hover{background:#FDE063;border-color:#FDE063}
+.cat-chip.is-on{background:#004499;border-color:#004499}
+@media (min-width:961px){
+.cat-sec{grid-template-columns:320px minmax(0,1fr) !important}
+.cat-chips{flex-direction:row !important;flex-wrap:wrap !important;gap:8px !important}
+.cat-chip{width:auto !important;justify-content:flex-start !important;height:36px !important}
+.cat-fl{text-transform:none !important;letter-spacing:0 !important;font-size:14px !important;font-weight:600 !important;color:#1C3250 !important}
+.cat-frow{gap:14px !important;padding:22px 0 !important}
+.cat-frow:first-child{padding-top:0 !important}
+}
+
+/* Catálogo · panel de filtros en tablet y mobile */
+.cat-mbar,.cat-ph,.cat-pf,.cat-scrim{display:none}
+@media (max-width:960px){
+.cat-mbar{display:flex;align-items:center;gap:12px}
+.cat-open-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border:1px solid #8197AA;border-radius:4px;background:#FFFFFF;color:#1C3250;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.cat-open-btn:hover{background:#FDE063;border-color:#FDE063;color:#004499}
+.cat-act{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:4px;background:#004499;color:#FDE063;font-size:12px;font-weight:600}
+.cat-act[hidden]{display:none}
+.cat-count2{font-size:13px;color:#4F667C}
+.cat-pdf2{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px;border:1px solid #8197AA;border-radius:4px;box-sizing:border-box;color:#1C3250;text-decoration:none;font-size:13px;font-weight:500}
+.cat-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(28,50,80,.45)}
+.cat-scrim[hidden]{display:none}
+.cat-sec .cat-bar{position:fixed !important;left:0;right:0;bottom:0;top:auto;z-index:30;max-height:86vh;overflow-y:auto;margin:0 auto;max-width:640px;border-radius:16px 16px 0 0 !important;border:0 !important;padding:0 !important;display:flex !important;flex-direction:column;align-items:stretch !important;gap:0 !important;box-shadow:0 -12px 40px rgba(28,50,80,.25);transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s linear .4s}
+.cat-sec.cat-open .cat-bar{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.cat-ph{display:flex;position:sticky;top:0;z-index:1;background:#FFFFFF;justify-content:space-between;align-items:center;padding:20px 20px 8px;font-size:18px;font-weight:600;color:#1C3250}
+.cat-x{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#1C3250;cursor:pointer;margin-right:-10px}
+.cat-bar .cat-filters{display:flex;flex-direction:column;gap:0 !important;padding:0 20px}
+.cat-bar .cat-frow{flex-direction:column !important;align-items:stretch !important;gap:12px !important;padding:20px 0 !important}
+.cat-bar .cat-frow+.cat-frow{border-top:1px solid #D5E2EC}
+.cat-bar .cat-fl{flex:none !important;font-size:14px !important;font-weight:600 !important;color:#1C3250 !important}
+.cat-bar .cat-chips{flex-wrap:wrap !important;overflow:visible !important;margin-right:0 !important;padding-right:0 !important;gap:8px !important}
+.cat-bar .cat-chip{height:36px !important}
+.cat-bar .cat-side{display:none !important}
+.cat-pf{display:flex;position:sticky;bottom:0;gap:8px;padding:16px 20px 20px;background:#FFFFFF;border-top:1px solid #D5E2EC}
+.cat-clear{height:46px;padding:0 20px;border:1px solid #8197AA;border-radius:4px;background:#FFFFFF;color:#1C3250;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.cat-apply{flex:1;height:46px;border:0;border-radius:4px;background:#004499;color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cat-clear:hover,.cat-apply:hover{background:#FDE063;border-color:#FDE063;color:#004499}
+}
+@media (max-width:600px){.cat-pdf2{padding:0 12px}.cat-sec .cat-bar{max-width:none}}
+
+/* Datos pendientes de confirmar con SARISA */
+.pend,.pend-c{display:inline-block;background:#FDE063 !important;color:#004499 !important;border-radius:4px;padding:1px 8px;font-weight:500;line-height:1.35;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-transform:none;letter-spacing:0;white-space:normal;vertical-align:baseline}
+.pend{font-size:12px;margin-left:6px}
+
+/* Página Cotización: solo el formulario a 100vh */
+
+.cot-wrap{min-height:100vh;display:flex;flex-direction:column}
+.cot-wrap>#cotizar{flex:1;min-height:100vh;box-sizing:border-box;align-items:center;align-content:center;padding-top:152px !important;padding-bottom:72px !important}
+@media (max-width:600px){.cot-wrap>#cotizar{padding-top:120px !important;padding-bottom:56px !important}}
+
+/* Cotización · responsive */
+@media (max-width:960px){.cot-wrap>#cotizar{padding-top:128px !important;align-content:flex-start}.cot-wrap>#cotizar h2{font-size:52px !important;line-height:1 !important;max-width:13ch}}
+@media (max-width:600px){.cot-wrap>#cotizar{padding-top:112px !important}.cot-wrap>#cotizar h2{font-size:40px !important}.cot-wrap>#cotizar button[type=submit]{display:flex !important;width:100%}.cot-wrap>#cotizar button[type=submit]>span:first-child{flex:1;justify-content:center}}
+
+section[id]{scroll-margin-top:96px}
+
+.form-ok[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="background: #FFFFFF; color: #1C3250; font-family: 'Red Hat Text', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.01em; line-height: 1; min-height: 100%; overflow: clip; position: relative;">
+
+<header data-open="{{openAttr}}" onMouseLeave="{{close}}" style="{{hdr}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 40px;">
+<a href="index-mobile.html" aria-label="SARISA, inicio" onMouseEnter="{{close}}" style="display: flex; align-items: center; text-decoration: none;"><img src="assets/img/2bec55db37d97bf08312d03dbce66187.svg" alt="" style="display: block; height: 56px; width: auto;"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px;"><span class="nav-ind" aria-hidden="true"></span><a class="mm-pill" href="catalogo-mobile.html" aria-expanded="{{exp_productos}}" aria-controls="mm-drop" onMouseEnter="{{hover_productos}}" onFocus="{{hover_productos}}" style="{{pill_productos}}">Productos<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a><a class="mm-pill" href="servicio-mobile.html" aria-expanded="{{exp_servicio}}" aria-controls="mm-drop" onMouseEnter="{{hover_servicio}}" onFocus="{{hover_servicio}}" style="{{pill_servicio}}">Servicio<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a><a href="blog-mobile.html" class="mm-pill" onMouseEnter="{{close}}" style="{{pillPlain}}">Blog</a><a class="mm-pill" href="nosotros-mobile.html" aria-expanded="{{exp_nosotros}}" aria-controls="mm-drop" onMouseEnter="{{hover_nosotros}}" onFocus="{{hover_nosotros}}" style="{{pill_nosotros}}">Nosotros<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a></nav>
+<div onMouseEnter="{{close}}" style="display: flex; align-items: center; gap: 16px;">
+<div class="d-lang" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500;"><a href="#" aria-current="page" style="{{langOn}}">ES</a><span style="{{langOff}}">/</span><a href="#" style="{{langOff}}">EN</a></div>
+<a class="btn-yellow" href="cotizacion-mobile.html" style="height: 42px; display: inline-flex; align-items: center; padding: 0 18px; background: #FDE063; color: #1C3250; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: 600;">Cotizar</a><button type="button" class="m-burger" aria-label="Menú" aria-expanded="{{mobExp}}" aria-controls="m-menu" onClick="{{toggleMob}}" style="{{burger}}"><sc-if value="{{mobClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></sc-if><sc-if value="{{mobOpen}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></sc-if></button>
+</div>
+</div>
+<div id="mm-drop" style="{{drop}}">
+<div style="padding: 28px 40px 40px;"><sc-if value="{{is_productos}}" hint-placeholder-val="{{ false }}"><div class="mm-panel" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;"><div style="flex: 0 1 440px; display: flex; flex-direction: column; gap: 24px; padding-top: 8px;"><h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; color: #1C3250;">Productos</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4F667C; max-width: 34ch;">Sistemas de poliuretano en spray y piezas prefabricadas de PUR/PIR para edificación e industria, con espesores y medidas a pedido.</p><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="producto-closed-cell-mobile.html" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Eco Therm Closed Cell</a><a href="producto-open-cell-mobile.html" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Eco Therm Open Cell</a><a href="catalogo-mobile.html" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Ver catálogo</a></div></div><div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end;"><a href="producto-eco-therm-mobile.html" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/10f6258adc31c7d062e8f23ab2393ff1.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Eco Therm</span></a><a href="producto-tablet-therm-mobile.html" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/c50295338e75448b2543b07bef4bbb7d.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Tablet Therm</span></a><a href="producto-pipe-therm-mobile.html" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/3e95eba1c3295e2b3cb121ed317b0d04.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Pipe Therm</span></a></div></div></sc-if><sc-if value="{{is_servicio}}" hint-placeholder-val="{{ false }}"><div class="mm-panel" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;"><div style="flex: 0 1 440px; display: flex; flex-direction: column; gap: 24px; padding-top: 8px;"><h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; color: #1C3250;">Servicio de aplicación</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4F667C; max-width: 34ch;">Spray Therm: suministro y aplicación de espuma espreada con nuestro equipo, desde la visita técnica hasta la entrega de la obra.</p><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="servicio-mobile.html#incluye" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Qué incluye</a><a href="servicio-mobile.html#zonas" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Zonas de servicio</a><a href="servicio-mobile.html#visita" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Solicitar visita técnica</a></div></div><div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end;"><a href="servicio-mobile.html#aplicaciones" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/04fb927bd614926c0cc7a65f5180a9dd.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Techos y cubiertas</span></a><a href="servicio-mobile.html#aplicaciones" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/948f392b716d79a6232e3799b0219951.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Pisos y entrepisos</span></a><a href="servicio-mobile.html#aplicaciones" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/6ab3b8800979672bbe8788dc0eb02cf4.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Azoteas</span></a></div></div></sc-if><sc-if value="{{is_nosotros}}" hint-placeholder-val="{{ false }}"><div class="mm-panel" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;"><div style="flex: 0 1 440px; display: flex; flex-direction: column; gap: 24px; padding-top: 8px;"><h3 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; color: #1C3250;">Nosotros</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4F667C; max-width: 34ch;">Más de 35 años fabricando aislamiento térmico, con presencia en México y Estados Unidos.</p><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="nosotros-mobile.html#historia" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Historia</a><a href="nosotros-mobile.html#distribucion" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Distribución</a><a href="nosotros-mobile.html#planta" style="color: #1C3250; text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid #4F667C66; padding-bottom: 2px;">Planta y almacén</a></div></div><div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end;"><a href="nosotros-mobile.html#distribucion" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/ec806b7e60834f2eef61d09e7d8047fb.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Distribución MX · USA</span></a><a href="proyectos-mobile.html" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/25c028807fb345328d90579653a4ca83.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Proyectos</span></a><a href="catalogo-mobile.html#sectores" class="mm-card" style="position: relative; display: flex; align-items: flex-end; width: 272px; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; border-radius: 20px; padding: 22px; text-decoration: none; color: #FFFFFF;"><img src="assets/img/c3857d4a9de28a97c05ca90454877bf8.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to top, #0A1724A6, #0A172400 60%);"></span><span style="position: relative; font-size: 19px; font-weight: 500; line-height: 1.25;">Sectores</span></a></div></div></sc-if></div>
+</div>
+</header>
+<sc-if value="{{mobOpen}}" hint-placeholder-val="{{ false }}"><div id="m-menu" class="m-menu" style="position: fixed; inset: 0; z-index: 25; background: #FFFFFF; color: #1C3250; overflow-y: auto; box-sizing: border-box; padding: 96px 32px 32px; display: flex; flex-direction: column; gap: 40px;"><nav aria-label="Menú móvil" style="display: flex; flex-direction: column;"><div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 1px solid #D5E2EC;"><a href="catalogo-mobile.html" onClick="{{closeMob}}" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: -0.03em; color: #1C3250;">Productos<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="producto-eco-therm-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Eco Therm</a><a href="producto-closed-cell-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Eco Therm Closed Cell</a><a href="producto-open-cell-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Eco Therm Open Cell</a><a href="producto-tablet-therm-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Tablet Therm</a><a href="producto-pipe-therm-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Pipe Therm</a><a href="catalogo-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Ver catálogo</a></div></div><div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 1px solid #D5E2EC;"><a href="servicio-mobile.html" onClick="{{closeMob}}" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: -0.03em; color: #1C3250;">Servicio<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="servicio-mobile.html" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Spray Therm</a><a href="servicio-mobile.html#visita" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Solicitar visita técnica</a></div></div><div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 1px solid #D5E2EC;"><a href="blog-mobile.html" onClick="{{closeMob}}" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: -0.03em; color: #1C3250;">Blog<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div><div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 1px solid #D5E2EC;"><a href="nosotros-mobile.html" onClick="{{closeMob}}" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-size: 34px; font-weight: 400; letter-spacing: -0.03em; color: #1C3250;">Nosotros<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><div style="display: flex; flex-wrap: wrap; gap: 12px 20px;"><a href="nosotros-mobile.html#historia" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Historia</a><a href="nosotros-mobile.html#distribucion" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Distribución</a><a href="nosotros-mobile.html#planta" onClick="{{closeMob}}" style="text-decoration: none; font-size: 14px; color: #4F667C; border-bottom: 1px solid #D5E2EC; padding-bottom: 2px;">Planta y almacén</a></div></div></nav><div style="margin-top: auto; display: flex; flex-direction: column; gap: 20px;"><a class="btn-yellow" href="cotizacion-mobile.html" onClick="{{closeMob}}" style="height: 52px; display: flex; align-items: center; justify-content: center; background: #FDE063; color: #1C3250; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: 600;">Solicitar cotización</a><div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4F667C;"><div style="display: flex; gap: 10px; font-weight: 500;"><a href="#" aria-current="page" style="text-decoration: none; color: #1C3250;">ES</a><span>/</span><a href="#" style="text-decoration: none; color: #4F667C;">EN</a></div><span>Monterrey, N.L.</span></div></div></div></sc-if>
+
+<div class="cot-wrap" style="position: relative; overflow: clip; background: #0A8AC9; color: #FFFFFF;">
+<img src="assets/img/b576f084a62674e557c0c33d121f8827.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #0A8AC9 0%, #0A8AC9 45%, #005B8F 100%); opacity: 0.94;"></div>
+<section class="rv" id="cotizar" style="position: relative; padding: 124px 40px 96px; display: flex; flex-wrap: wrap; gap: 56px 72px;">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: #8BC8E5;"><span style="width: 8px; height: 8px; flex: 0 0 8px; background: #FDE063;"></span>Cotización</div>
+<h2 style="margin: 0; font-size: clamp(40px, 4.25vw, 61px); font-weight: 300; letter-spacing: -0.04em; line-height: 1;">Convertimos tus problemas en soluciones térmicas</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #FFFFFFC7;">
+<span>México · <a href="mailto:ventas@sarisa.mx" style="color: inherit;">ventas@sarisa.mx</a> · WhatsApp <a href="https://wa.me/528123813815" target="_blank" rel="noopener" style="color: inherit;">81 2381 3815</a></span>
+<span>USA · <a href="mailto:sales@sarisa.mx" style="color: inherit;">sales@sarisa.mx</a> · WhatsApp <a href="https://wa.me/19797778128" target="_blank" rel="noopener" style="color: inherit;">+1 979 777 8128</a></span>
+</div>
+</div>
+<form data-thanks style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px;">
+<div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-nombre" style="font-size: 12px; color: #FFFFFFC7;">Nombre</label><input id="f-nombre" type="text" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"></div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-empresa" style="font-size: 12px; color: #FFFFFFC7;">Empresa</label><input id="f-empresa" type="text" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"></div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-pais" style="font-size: 12px; color: #FFFFFFC7;">País</label><select id="f-pais" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"><option>México</option><option>Estados Unidos</option></select></div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-estado" style="font-size: 12px; color: #FFFFFFC7;">Estado</label><input id="f-estado" type="text" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"></div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-tel" style="font-size: 12px; color: #FFFFFFC7;">Teléfono</label><input id="f-tel" type="tel" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"></div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="f-correo" style="font-size: 12px; color: #FFFFFFC7;">Correo</label><input id="f-correo" type="email" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"></div><div style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;"><label for="f-producto" style="font-size: 12px; color: #FFFFFFC7;">Producto de interés</label><select id="f-producto" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px;"><option selected="">No estoy seguro</option><option>Eco Therm</option><option>Eco Therm Closed Cell</option><option>Eco Therm Open Cell</option><option>Tablet Therm</option><option>Pipe Therm</option><option>Spray Therm (servicio)</option></select></div><div style="display: flex; flex-direction: column; gap: 8px; grid-column: span 2;"><label for="f-msg" style="font-size: 12px; color: #FFFFFFC7;">Mensaje (m² o volumen aproximado)</label><textarea id="f-msg" rows="3" style="width: 100%; min-height: 44px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid #FFFFFFC7; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 400; padding: 0 0 6px; resize: vertical;"></textarea></div>
+<div style="grid-column: span 2; display: flex; align-items: flex-start; gap: 10px;">
+<input id="f-priv" type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #FDE063;">
+<label for="f-priv" style="font-size: 13px; line-height: 1.35; color: #FFFFFFC7;">He leído y acepto el <a href="aviso-de-privacidad-mobile.html" target="_blank" rel="noopener" style="color: #FFFFFF;">Aviso de privacidad</a>.</label>
+</div>
+<div style="grid-column: span 2;"><button type="submit" class="cta cta-yellow" style="display: inline-flex; gap: 4px; padding: 0; border: 0; background: transparent; color: #1C3250; font-family: inherit; cursor: pointer;"><span style="height: 46px; background: #FDE063; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 4px; font-size: 13px; font-weight: 600;">Solicitar cotización</span><span style="width: 46px; height: 46px; background: #FDE063; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></button></div>
+</form><div class="form-ok" hidden role="status" aria-live="polite" style="flex: 999 1 560px; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 40px; border: 1px solid #FFFFFF59; border-radius: 10px; color: #FFFFFF;"><span style="width: 52px; height: 52px; border-radius: 50%; background: #FDE063; color: #1C3250; display: inline-flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><h3 style="margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;">¡Gracias! Recibimos tu solicitud.</h3><p style="margin: 0; font-size: 16px; font-weight: 300; line-height: 1.55; color: #FFFFFFE0; max-width: 46ch;">Pronto nos pondremos en contacto contigo para dar seguimiento a tu proyecto.</p></div>
+</section>
+
+<footer class="rv" style="position: relative; padding: 0 40px 32px; display: flex; flex-direction: column; gap: 56px;">
+<div style="height: 1px; background: #FFFFFF59;"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px;">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px;">
+<img src="assets/img/d935c02b63665e914c5df8278c447c9b.svg" alt="SARISA" style="display: block; height: 80px; width: auto; align-self: flex-start;">
+<span style="font-size: 15px; font-weight: 500; line-height: 1.35; color: #FFFFFF;">Producción eficiente con desarrollo sostenible</span>
+<span style="font-size: 14px; line-height: 1.5; color: #FFFFFFC7;">Oficinas en Monterrey, N.L. · <span class="pend-c">[Domicilio por confirmar]</span><br><a href="tel:+528183010079" style="color: inherit; text-decoration: none;">81 8301 0079</a> · <a href="tel:+528183011415" style="color: inherit; text-decoration: none;">81 8301 1415</a> · <a href="tel:+528183010080" style="color: inherit; text-decoration: none;">81 8301 0080</a> · <a href="tel:+528183010438" style="color: inherit; text-decoration: none;">81 8301 0438</a></span>
+<span style="font-size: 13px; line-height: 1.4; color: #FFFFFFC7;">Distribuidor oficial: <span style="color: #FFFFFF; font-weight: 500;">Plaforama</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 72px;"><div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-size: 12px; color: #FFFFFFC7;">Productos</span><a href="producto-eco-therm-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Eco Therm</a><a href="producto-tablet-therm-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Tablet Therm</a><a href="producto-pipe-therm-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Pipe Therm</a><a href="servicio-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Spray Therm</a></div><div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-size: 12px; color: #FFFFFFC7;">Empresa</span><a href="nosotros-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Nosotros</a><a href="proyectos-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Proyectos</a><a href="nosotros-mobile.html#distribucion" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Distribución</a><a href="blog-mobile.html#eventos" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Eventos</a><a href="blog-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Blog</a><a href="recursos-mobile.html" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Recursos</a><a href="https://wa.me/528123813815" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Contáctanos</a></div><div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-size: 12px; color: #FFFFFFC7;">Síguenos</span><a href="https://www.facebook.com/Sarisamxx" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Facebook</a><a href="https://www.instagram.com/sarisa_mx/" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">Instagram</a><a href="https://www.youtube.com/@gruposarisa2832" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">YouTube</a><a href="https://www.tiktok.com/@sarisaaislantestermicos" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">TikTok</a><a href="https://www.linkedin.com/in/sarisa-aislamientot%C3%A9rmico-056866278" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">LinkedIn</a><a href="https://x.com/GRUPOSARISA" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; color: #FFFFFF;">X <span style="color: #FFFFFFC7;"><span class="pend-c">[por confirmar]</span></span></a></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 12px; color: #FFFFFFC7;">
+<span>© 2026 Sistemas de Aislamiento y Recubrimientos Impermeables, S.A. de C.V. · SARISA®</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px;"><a href="aviso-de-privacidad-mobile.html" style="text-decoration: none; color: #FFFFFFC7;">Aviso de privacidad</a><a href="cookies-mobile.html" style="text-decoration: none; color: #FFFFFFC7;">Cookies</a><a href="terminos-mobile.html" style="text-decoration: none; color: #FFFFFFC7;">Términos de uso</a></div>
+</div>
+</footer>
+</div>
+
+<a href="https://wa.me/528123813815" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 5; width: 56px; height: 56px; border-radius: 50%; background: #0A8AC9; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 720 720" fill="currentColor"><path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"></path><path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36s-41.58-47.52-55.37-73.19c-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"></path></svg></a>
+
+</div>
+</template>
+<script src="assets/js/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { active: null, scrolled: false }; this.hoverAt = 0; }
+  initNavInd() {
+    var nav = document.querySelector('header nav[aria-label="Principal"]');
+    var ind = nav && nav.querySelector('.nav-ind');
+    if (!ind) return;
+    var self = this;
+    this.navHover = false;
+    function place(el) {
+      if (!el) { ind.style.opacity = '0'; return; }
+      if (ind.style.opacity !== '1') {
+        ind.style.transition = 'none';
+        ind.style.left = el.offsetLeft + 'px'; ind.style.width = el.offsetWidth + 'px';
+        void ind.offsetWidth;
+        ind.style.transition = '';
+      } else {
+        ind.style.left = el.offsetLeft + 'px'; ind.style.width = el.offsetWidth + 'px';
+      }
+      ind.style.opacity = '1';
+    }
+    this.navSync = function () { if (!self.navHover) place(nav.querySelector('.mm-pill[aria-expanded="true"]')); };
+    nav.addEventListener('mouseover', function (e) {
+      var p = e.target.closest ? e.target.closest('.mm-pill') : null;
+      if (p && nav.contains(p)) { self.navHover = true; place(p); }
+    });
+    nav.addEventListener('mouseleave', function () { self.navHover = false; self.navSync(); });
+  }
+  componentDidUpdate() { if (this.navSync) this.navSync(); }
+  initReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = Array.prototype.slice.call(document.querySelectorAll('.rv > div > *, .rv > form > *, .rv-direct > *, footer.rv > div > *'));
+    if (!els.length) return;
+    els.forEach(function (el) {
+      var media = el.matches('img, video, picture, figure') || (el.querySelector(':scope > img, :scope > video') && (el.textContent || '').trim().length < 60);
+      el.classList.add(media ? 'rv-m' : 'rv-t');
+    });
+    document.documentElement.classList.add('rv-js');
+    var pending = els.slice(), io;
+    function reveal(list) {
+      list.sort(function (a, b) { return (a.r.top - b.r.top) || (a.r.left - b.r.left); });
+      list.forEach(function (it, i) {
+        var el = it.el, d = it.r.top < 0 ? 0 : Math.min(i, 6) * 120;
+        var k = pending.indexOf(el); if (k < 0) return; pending.splice(k, 1); io.unobserve(el);
+        el.style.setProperty('--rv-d', d + 'ms');
+        requestAnimationFrame(function () { el.classList.add('rv-in'); });
+        setTimeout(function () { el.classList.remove('rv-t', 'rv-m', 'rv-in'); el.style.removeProperty('--rv-d'); }, d + 2300);
+      });
+    }
+    io = new IntersectionObserver(function (entries) {
+      reveal(entries.filter(function (e) { return e.isIntersecting || e.boundingClientRect.top < 0; }).map(function (e) { return { el: e.target, r: e.boundingClientRect }; }));
+    }, { rootMargin: '0px 0px -20% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+    var atEnd = function () {
+      if (!pending.length) { window.removeEventListener('scroll', atEnd); return; }
+      if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 8) return;
+      reveal(pending.map(function (el) { return { el: el, r: el.getBoundingClientRect() }; }).filter(function (it) { return it.r.top < window.innerHeight; }));
+    };
+    window.addEventListener('scroll', atEnd, { passive: true });
+  }
+  initLines() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var skip = 'header, nav, #mm-drop, footer';
+    var hs = Array.prototype.slice.call(document.querySelectorAll('h1, h2')).filter(function (h) { return !h.closest(skip); });
+    if (!hs.length) return;
+    var ps = [], tags = [];
+    var hero = document.querySelector('section');
+    hs.forEach(function (h) {
+      Array.prototype.forEach.call(h.parentElement.children, function (el) {
+        if (el === h || el.closest(skip)) return;
+        if (el.tagName === 'P') { if (ps.indexOf(el) < 0) ps.push(el); }
+        else if (el.querySelector(':scope > span[style*="width: 8px; height: 8px"]') || (el.closest('section') === hero && el.children.length && !el.querySelector('a, img, button') && Array.prototype.every.call(el.children, function (c) { return c.tagName === 'SPAN'; }))) { if (tags.indexOf(el) < 0) tags.push(el); }
+      });
+    });
+    var lineEls = hs.concat(ps);
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function split(h) {
+      if (!h.hasAttribute('data-src')) h.setAttribute('data-src', h.innerHTML);
+      var tmp = document.createElement('div'); tmp.innerHTML = h.getAttribute('data-src');
+      var parts = [];
+      Array.prototype.forEach.call(tmp.childNodes, function (n) {
+        if (n.nodeType === 3) { n.textContent.split(/\s+/).forEach(function (w) { if (w) parts.push(esc(w)); }); }
+        else if (n.nodeName === 'BR') { parts.push('\n'); }
+        else if (n.nodeType === 1) { parts.push(n.outerHTML); }
+      });
+      h.innerHTML = parts.map(function (p) { return p === '\n' ? '<br>' : '<span class="lw">' + p + '</span>'; }).join(' ');
+      var lines = [], cur = [], top = null;
+      Array.prototype.forEach.call(h.querySelectorAll('.lw'), function (w) {
+        var t = w.offsetTop;
+        if (top !== null && Math.abs(t - top) > 4) { lines.push(cur); cur = []; }
+        top = t; cur.push(w.innerHTML);
+      });
+      if (cur.length) lines.push(cur);
+      h.innerHTML = lines.map(function (l, i) { return '<span class="line" style="--i:' + i + '"><span>' + l.join(' ') + '</span></span>'; }).join('');
+      h.setAttribute('data-w', h.clientWidth);
+    }
+    lineEls.forEach(function (h) {
+      h.classList.remove('hero-in'); h.style.animation = 'none';
+      h.classList.add('lines');
+      split(h);
+    });
+    ps.forEach(function (p) { p.style.setProperty('--d0', '.6s'); p.style.setProperty('--st', '.07s'); });
+    tags.forEach(function (t) {
+      t.classList.remove('hero-in'); t.style.animation = 'none';
+      Array.prototype.slice.call(t.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && n.textContent.trim()) { var s = document.createElement('span'); t.insertBefore(s, n); s.appendChild(n); }
+      });
+      t.classList.add('tagline');
+    });
+    function show(el) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); }); }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { show(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    lineEls.concat(tags).forEach(function (el) { if (hero && el.closest('section') === hero) show(el); else io.observe(el); });
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { lineEls.forEach(function (h) { if (+h.getAttribute('data-w') !== h.clientWidth) split(h); }); }, 200);
+    });
+  }
+  initCatSheet() {
+    var sec = document.querySelector('.cat-sec'), bar = document.querySelector('.cat-bar');
+    if (!sec || !bar) return;
+    var btn = sec.querySelector('.cat-open-btn'), scrim = sec.querySelector('.cat-scrim'), act = sec.querySelector('.cat-act');
+    var c2 = sec.querySelector('.cat-count2'), n2 = sec.querySelector('.cat-n2'), count = sec.querySelector('.cat-count');
+    function sync() {
+      var t = count ? count.textContent : '';
+      if (c2) c2.textContent = t;
+      if (n2) n2.textContent = (t.match(/\d+/) || ['0'])[0];
+      var k = sec.querySelectorAll('.cat-chip.is-on:not([data-f="all"])').length;
+      if (act) { act.textContent = k; act.hidden = k === 0; }
+    }
+    function open(v) {
+      sec.classList.toggle('cat-open', v);
+      if (scrim) scrim.hidden = !v;
+      if (btn) btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    }
+    if (btn) btn.addEventListener('click', function () { open(true); });
+    if (scrim) scrim.addEventListener('click', function () { open(false); });
+    sec.querySelectorAll('.cat-x,.cat-apply').forEach(function (b) { b.addEventListener('click', function () { open(false); }); });
+    var clr = sec.querySelector('.cat-clear');
+    if (clr) clr.addEventListener('click', function () { sec.querySelectorAll('.cat-chip[data-f="all"]').forEach(function (b) { b.click(); }); });
+    sec.querySelectorAll('.cat-chip').forEach(function (b) { b.addEventListener('click', function () { setTimeout(sync, 0); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    window.addEventListener('hashchange', function () { setTimeout(sync, 0); });
+    sync();
+  }
+
+  initCatalog() {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.cat-card:not(.cat-off)'));
+    var count = document.querySelector('.cat-count'), empty = document.querySelector('.cat-empty'), cta = document.querySelector('.cat-cta');
+    if (!chips.length) return;
+    var st = { line: 'all', sec: 'all', mkt: 'all' };
+    function match(c, dim, v) {
+      if (v === 'all') return true;
+      if (dim === 'line') return c.getAttribute('data-cat') === v;
+      if (dim === 'mkt') return c.getAttribute('data-mkt') === v;
+      return (' ' + (c.getAttribute('data-sec') || '') + ' ').indexOf(' ' + v + ' ') > -1;
+    }
+    function apply() {
+      var n = 0;
+      cards.forEach(function (c) { var on = match(c, 'line', st.line) && match(c, 'sec', st.sec) && match(c, 'mkt', st.mkt); c.hidden = !on; if (on) n++; });
+      chips.forEach(function (b) { var on = st[b.getAttribute('data-dim')] === b.getAttribute('data-f'); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      if (cta) cta.hidden = !(st.line === 'all' && st.sec === 'all' && st.mkt === 'all');
+      if (count) count.textContent = n + (n === 1 ? ' producto' : ' productos');
+      if (empty) empty.hidden = n > 0;
+    }
+    chips.forEach(function (b) { b.addEventListener('click', function () { st[b.getAttribute('data-dim')] = b.getAttribute('data-f'); apply(); }); });
+    var map = { spray: ['line', 'spray'], prefabricados: ['line', 'pre'], servicio: ['line', 'serv'], residencial: ['sec', 'res'], comercial: ['sec', 'com'], industrial: ['sec', 'ind'], agroindustrial: ['sec', 'agro'], mexico: ['mkt', 'mx'], usa: ['mkt', 'usa'] };
+    function fromHash() { var h = (location.hash || '').slice(1); if (map[h]) { st = { line: 'all', sec: 'all', mkt: 'all' }; st[map[h][0]] = map[h][1]; apply(); } }
+    window.addEventListener('hashchange', fromHash);
+    fromHash(); apply();
+  }
+  componentWillUnmount() { if (this.onScroll) { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); } }
+  componentDidMount() {
+    var selfS = this;
+    this.onScroll = function () {
+      var hero = document.querySelector('section');
+      var lim = hero ? hero.offsetTop + hero.offsetHeight - 80 : 520;
+      var s = window.scrollY > lim;
+      if (s !== selfS.state.scrolled) selfS.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.onScroll();
+    this.initNavInd();
+    this.initReveal();
+    this.initLines();
+    this.initCatalog();
+    this.initCatSheet();
+    document.querySelectorAll('form[data-thanks]').forEach(function (f) {
+      if (f.dataset.thBound) return; f.dataset.thBound = '1';
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (f.checkValidity && !f.checkValidity()) { f.reportValidity(); return; }
+        var ok = f.nextElementSibling;
+        if (!ok || !ok.classList.contains('form-ok')) return;
+        f.style.display = 'none'; ok.hidden = false;
+      });
+    });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.hero-video').forEach(function (v) {
+      v.muted = true;
+      if (reduce) { v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  renderVals() {
+    var self = this, a = this.state.active, open = !!a || !!this.state.mob, sc = this.state.scrolled, solid = open || sc;
+    var ink = solid ? '#1C3250' : '#FFFFFF';
+    var border = solid ? '#8197AA' : '#FFFFFF59';
+    var pillBase = 'display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 12px; font-weight: 400; cursor: pointer; text-decoration: none; border-radius: 4px; padding: 12px 14px; transition: color .25s, border-color .25s, background-color .25s; background: transparent; ';
+    function pill(id) {
+      var on = a === id;
+      return pillBase + 'color: ' + (on ? '#006AA3' : ink) + '; border: 1px solid ' + (on ? '#006AA3' : border) + ';';
+    }
+    function hover(id) { return function () { self.hoverAt = Date.now(); self.setState({ active: id }); }; }
+    function click(id) { return function () {
+      if (self.state.active === id && Date.now() - self.hoverAt > 400) self.setState({ active: null });
+      else self.setState({ active: id });
+    }; }
+    var v = {
+      hdr: 'position: fixed; top: 0; left: 0; right: 0; z-index: 30; color: ' + ink + '; transition: background-color .3s ease-in-out, box-shadow .3s; ' + (open ? 'background: #FFFFFF; box-shadow: 0 25px 50px -12px rgba(0,0,0,.35);' : sc ? 'background: #FFFFFF; box-shadow: 0 10px 30px -12px rgba(28,50,80,.18);' : 'background: transparent;'),
+      drop: 'position: absolute; left: 0; right: 0; top: calc(100% - 2px); background: #FFFFFF; border-radius: 0 0 16px 16px; clip-path: inset(0 0 -80px 0); transform-origin: top; transition: transform .25s ease-in-out, opacity .2s; box-shadow: 0 25px 50px -12px rgba(0,0,0,.35); ' + (open ? 'transform: scaleY(1); opacity: 1; pointer-events: auto;' : 'transform: scaleY(0); opacity: 0; pointer-events: none;'),
+      pillPlain: pillBase + 'color: ' + ink + '; border: 1px solid ' + border + ';',
+      langOn: 'text-decoration: none; color: ' + ink + ';',
+      langOff: 'text-decoration: none; color: ' + (solid ? '#4F667C' : '#FFFFFFC7') + ';',
+      openAttr: solid ? 'true' : 'false',
+      close: function () { if (self.state.active) self.setState({ active: null }); }
+    };
+    ['productos', 'servicio', 'nosotros'].forEach(function (id) {
+      v['pill_' + id] = pill(id); v['exp_' + id] = a === id ? 'true' : 'false'; v['is_' + id] = a === id;
+      v['hover_' + id] = hover(id); v['click_' + id] = click(id);
+    });
+    v.mobOpen = !!this.state.mob; v.mobClosed = !this.state.mob; v.mobExp = this.state.mob ? 'true' : 'false';
+    v.toggleMob = function () { self.setState({ mob: !self.state.mob, active: null }); };
+    v.closeMob = function () { if (self.state.mob) self.setState({ mob: false }); };
+    v.burger = 'width: 42px; height: 42px; align-items: center; justify-content: center; padding: 0; border-radius: 4px; background: transparent; cursor: pointer; font-family: inherit; transition: color .25s, border-color .25s; color: ' + ink + '; border: 1px solid ' + border + ';';
+    return v;
+  }
+}
+
+DC.mount(Component, {});
+</script>
+</body>
+</html>
