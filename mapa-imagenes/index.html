@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARISA · Mapa interactivo de aplicaciones</title>
+<meta name="claude:search" content="Prototipo clicable de un mapa interactivo de aislamiento térmico: una vista aérea de un conjunto industrial con puntos sobre cada edificio. Al tocar un edificio la vista se acerca a una escena en alta definición con puntos de producto que abren una tarjeta con la información. Parecido a un recorrido con hotspots o una imagen interactiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600&family=Red+Hat+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+/* SARISA Design System v1.1 · tema claro */
+:root{color-scheme:light;--ink:#1C3250;--muted:#4F667C;--navy:#004499;--navy-h:#00367A;--blue:#0A8AC9;--blue-t:#006AA3;--ice:#8BC8E5;--yellow:#FDE063;--frost:#F2F7FB;--line:#D5E2EC;--line-s:#8197AA;--focus:#2E5BFF;--ez:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--frost);color:var(--ink);font:300 16px/1.4 'Red Hat Text',system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+::selection{background:var(--yellow);color:var(--ink)}
+a{color:var(--blue-t)}a:hover{color:var(--focus)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+header{max-width:1440px;margin:auto;padding:72px 40px 32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
+header>div{display:flex;flex-direction:column;gap:16px}
+.tag{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--blue-t);letter-spacing:0}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+h1{margin:0;font:600 clamp(26px,2.64vw,38px)/1.05 'Red Hat Display','Red Hat Text',sans-serif;letter-spacing:2px;text-transform:uppercase}
+header p{margin:0;max-width:56ch;font-size:17px;line-height:1.5;color:var(--muted)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px 96px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#bcd3ee,#e9eef6)}
+.layer{position:absolute;inset:0;will-change:transform,opacity,filter}
+.layer img{width:100%;height:100%;object-fit:cover;display:block}
+#ov{transform-origin:50% 50%}
+.busy .hs{opacity:0;pointer-events:none}
+.scene{opacity:0;pointer-events:none}
+.scene.on{opacity:1;pointer-events:auto}
+.scene.on:not(.busy) .hs{animation:pop .5s var(--ez) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+/* Hotspot: punto navy con anillo blanco y pulso hielo */
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .25s,opacity .3s;box-shadow:0 6px 18px rgba(10,23,36,.35)}
+.hs svg{width:18px;height:18px;transition:transform .25s var(--ez)}
+.hs:hover{background:var(--navy-h)}.hs:hover svg{transform:rotate(90deg)}
+.hs::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ice);animation:p 2.2s var(--ez) infinite}
+.hs:focus-visible{outline:2px solid var(--yellow);outline-offset:6px}
+.hs span{position:absolute;left:54px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--ink);font:500 13px/1 'Red Hat Text',sans-serif;letter-spacing:0;padding:10px 12px;border-radius:4px;border:1px solid var(--line);pointer-events:none}
+.hs.l span{left:auto;right:54px}
+@keyframes p{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+/* Barra superior sobre la imagen */
+.bar{position:absolute;top:20px;left:20px;z-index:5;display:flex;gap:4px;align-items:stretch}
+.bar[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;background:#fff;color:var(--ink);border:0;border-radius:4px;font:500 13px 'Red Hat Text',sans-serif;cursor:pointer;transition:background .25s}
+.back:hover{background:var(--yellow)}
+.back svg{width:16px;height:16px;transition:transform .25s var(--ez)}.back:hover svg{transform:translateX(-2px)}
+.title{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;background:var(--navy);color:var(--ice);border-radius:4px;font-size:13px;font-weight:500}
+.title i{width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+/* Tarjeta de producto */
+.card{position:absolute;z-index:6;left:20px;top:86px;width:min(360px,calc(100% - 40px));max-height:calc(100% - 106px);overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);display:none}
+.card.on{display:block;animation:in .5s var(--ez)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.card .ph{height:180px;background:#8BC8E540;display:flex;align-items:center;justify-content:center}
+.card .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.card .bd{padding:24px;display:flex;flex-direction:column;gap:14px}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .top b{font-size:12px;font-weight:500;color:var(--blue-t)}
+.card .x{width:36px;height:36px;border:1px solid var(--line-s);border-radius:4px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.card .x svg{width:16px;height:16px}
+.card h2{margin:0;font:500 27px/1 'Red Hat Text',sans-serif;letter-spacing:-.02em}
+.card p{margin:0;font-size:14.4px;line-height:1.3;color:var(--muted)}
+.card ul{margin:0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.card .more{font-size:13px;font-weight:500}
+/* CTA: caja de texto + caja de flecha 46×46 separadas 4px */
+.btns{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.cta{display:inline-flex;gap:4px;text-decoration:none;color:var(--ink)}
+.cta span{height:46px;display:inline-flex;align-items:center;border-radius:4px;font-size:13px;font-weight:500;transition:background .25s,color .25s}
+.cta span:first-child{padding:0 20px;flex:1}
+.cta span:last-child{width:46px;justify-content:center;flex:0 0 46px}
+.cta svg{width:16px;height:16px;transition:transform .25s var(--ez)}
+.cta:hover svg{transform:translate(2px,-2px)}
+.cta.y span{background:var(--yellow)}
+.cta.g span{border:1px solid var(--line-s)}
+.cta.g:hover span{background:var(--frost);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;margin:16px 0 0}
+@media(max-width:960px){header{padding:56px 32px 24px}.wrap{padding:0 32px 72px}}
+@media(max-width:600px){
+ header{padding:40px 20px 20px}.wrap{padding:0 20px 72px}
+ h1{font-size:24px;letter-spacing:1px}
+ header p{font-size:15px}
+ .stage{aspect-ratio:auto;height:72vh;overflow-x:auto;overflow-y:hidden}
+ .inner{position:relative;height:100%;aspect-ratio:16/9}
+ .hs span{display:none}
+ .title{display:none}
+ .bar{position:fixed;top:auto;bottom:16px;left:20px}
+ .card{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;max-height:75vh}
+ .card .ph{height:130px}
+}
+@media(min-width:601px){.inner{position:absolute;inset:0}}
+@media(prefers-reduced-motion:reduce){.hs::after,.scene.on .hs,.card.on{animation:none}}
+</style>
+</head>
+<body>
+<header><div><span class="tag"><i></i>Mapa interactivo de aplicaciones</span><h1>¿Dónde puedes aislar?</h1></div><p>Toca un edificio para acercarte y luego un punto para ver qué producto usamos ahí.</p></header>
+<div class="wrap">
+ <div class="stage" id="stage"><div class="inner" id="inner">
+  <div class="layer" id="ov"><img src="img/vista-general.webp" alt="Vista aérea del conjunto: granja, nave, cuarto frío, tanques y casa"></div>
+ </div>
+  <div class="bar" id="bar" hidden><button class="back" id="back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Vista general</button><div class="title"><i></i><span id="ttl"></span></div></div>
+  <div class="card" id="card" role="dialog" aria-live="polite"></div>
+ </div>
+ <p class="note">Prototipo para revisión: los textos y ligas son de muestra. Las fotos de Open Cell e Inyectado son provisionales mientras se generan sus renders.</p>
+</div>
+<script>
+{
+const P={
+ eco:{n:'Eco Therm espreado',img:'p-eco-therm.webp',d:'Espuma de poliuretano de celda cerrada que se aplica por espreado sobre techos, muros y lámina.',li:['Densidad 32 y Closed Cell 2.0 · 2.5 · 3.0 lb/ft³','Capa continua, sin juntas'],u:'Sarisa-Producto-Eco-Therm-RH.dc.html',x:['¿Lo aplicamos nosotros?','Sarisa-Servicio-RH.dc.html']},
+ open:{n:'Eco Therm Open Cell',img:'p-open-cell.webp',d:'Espuma semirrígida de celda abierta para muros interiores y plafones.',li:['Densidad 0.5 lb/ft³','Aislamiento interior'],u:'Sarisa-Producto-Open-Cell-RH.dc.html'},
+ iny:{n:'Eco Therm Inyectado',img:'p-inyectado.webp',d:'Núcleo aislante para puertas, paneles y cajas de refrigeración.',li:['Sistema de dos componentes','Se inyecta y expande dentro de la cavidad'],u:'Sarisa-Producto-Eco-Therm-Inyectado-RH.dc.html'},
+ tablet:{n:'Tablet Therm',img:'p-tablet-therm.webp',d:'Placas rígidas de PUR/PIR con retardante al fuego para muros, techos y cámaras.',li:['Formatos 1.22 × 2.44 m y 1.00 × 0.50 m','Espesor a pedido'],u:'Sarisa-Producto-Tablet-Therm-RH-ys8e.dc.html',x:['¿Otra medida? Cotiza a medida','Sarisa-Producto-Especial-Tablet-Therm-RH.dc.html']},
+ pipe:{n:'Pipe Therm',img:'p-pipe-therm.webp',d:'Medias cañas de poliuretano para aislar tuberías.',li:['Tramos de 1 m, todos los diámetros','Espesor a pedido','Fabricado con Eco Therm Vaciado'],u:'Sarisa-Producto-Pipe-Therm-RH.dc.html',x:['¿Otra medida? Cotiza a medida','Sarisa-Producto-Especial-Pipe-Therm-RH.dc.html']},
+ block:{n:'Block Curvo',img:'p-block-curvo.webp',d:'Block rígido cortado al radio de tanques, ductos y equipos.',li:['Radio, espesor y densidad a medida','Fabricado con Eco Therm Vaciado'],u:'Sarisa-Producto-Block-Curvo-RH.dc.html'}
+};
+const S={
+ granja:{n:'Granja avícola',at:[31,66],hs:[[68,34,'eco']]},
+ nave:{n:'Nave industrial',at:[54,47],hs:[[39,38,'eco'],[68,42,'pipe'],[76,63,'tablet']]},
+ 'cuarto-frio':{n:'Cuarto frío',at:[72,62],hs:[[50,27,'tablet'],[87,45,'iny',1],[23,52,'pipe']]},
+ tanques:{n:'Tuberías y tanques',at:[52,31],hs:[[77,45,'block',1],[65,70,'pipe']]},
+ casa:{n:'Residencial',at:[77,41],hs:[[50,27,'eco'],[37,45,'open'],[74,68,'tablet',1]]}
+};
+const PLUS='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ARR='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+const ORDER=Object.keys(P);
+const BASE='https://luisayalap.github.io/sarisa-demo/';
+const $=i=>document.getElementById(i),inner=$('inner'),ov=$('ov'),card=$('card');
+const hs=(x,y,lab,cls,fn)=>{const b=document.createElement('button');b.className='hs'+(cls?' l':'');b.style.left=x+'%';b.style.top=y+'%';b.innerHTML=PLUS+'<span></span>';b.querySelector('span').textContent=lab;b.setAttribute('aria-label',lab);b.onclick=fn;return b};
+const layers={};
+for(const k in S){const s=S[k];ov.append(hs(s.at[0],s.at[1],s.n,s.at[0]>70,()=>go(k)));
+ const L=document.createElement('div');L.className='layer scene';L.innerHTML=`<img src="img/${k}.webp" alt="">`;L.querySelector('img').alt=s.n;
+ s.hs.forEach(([x,y,p,l])=>L.append(hs(x,y,P[p].n,l,e=>{e.stopPropagation();show(p)})));inner.append(L);layers[k]=L}
+let cur=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EZ='cubic-bezier(.65,0,.25,1)';
+// Zoom continuo: la vista general sigue acercándose mientras la escena "aterriza" desde el punto del edificio
+function fly(k,dir){const s=S[k],L=layers[k],o=s.at[0]+'% '+s.at[1]+'%',T=RM?1:1400;
+ ov.style.transformOrigin=o;L.style.transformOrigin=o;L.classList.add('on');L.classList.add('busy');
+ const ovK=[{transform:'perspective(1400px) scale(1) rotateX(0deg)',filter:'blur(0px)',opacity:1,offset:0},
+  {transform:'perspective(1400px) scale(2.2) rotateX(6deg)',filter:'blur(1px)',opacity:1,offset:.45},
+  {transform:'perspective(1400px) scale(4) rotateX(10deg)',filter:'blur(8px)',opacity:0,offset:1}];
+ const scK=[{transform:'perspective(1400px) scale(.32) rotateX(-10deg)',filter:'blur(10px)',opacity:0,offset:0},
+  {transform:'perspective(1400px) scale(.42) rotateX(-8deg)',filter:'blur(8px)',opacity:0,offset:.3},
+  {transform:'perspective(1400px) scale(.85) rotateX(-2deg)',filter:'blur(2px)',opacity:1,offset:.7},
+  {transform:'perspective(1400px) scale(1) rotateX(0deg)',filter:'blur(0px)',opacity:1,offset:1}];
+ const opt={duration:T,easing:EZ,fill:'both',direction:dir>0?'normal':'reverse'};
+ const a=ov.animate(ovK,opt),b=L.animate(scK,opt);
+ b.onfinish=()=>{L.classList.remove('busy');if(dir<0){L.classList.remove('on');a.cancel();b.cancel()}};
+ return b}
+function go(k){if(cur)return;cur=k;card.classList.remove('on');fly(k,1);
+ $('bar').hidden=false;$('ttl').textContent=S[k].n;location.hash=k}
+function home(){if(!cur)return;card.classList.remove('on');fly(cur,-1);cur=null;$('bar').hidden=true;history.replaceState(null,'',location.pathname)}
+function show(p){const d=P[p];
+ card.innerHTML=`<div class="ph"><img alt=""></div><div class="bd"><div class="top"><b></b><button class="x" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><h2></h2><p></p><ul></ul><div class="btns"><a class="cta y" target="_blank" rel="noopener"><span>Solicitar cotización</span><span>${ARR}</span></a><a class="cta g" target="_blank" rel="noopener"><span>Ver producto</span><span>${ARR}</span></a></div></div>`;
+ const q=x=>card.querySelector(x);
+ q('img').src='img/'+d.img;q('img').alt=d.n;q('.top b').textContent=String(ORDER.indexOf(p)+1).padStart(2,'0');
+ q('h2').textContent=d.n;q('p').textContent=d.d;
+ d.li.forEach(t=>{const li=document.createElement('li');li.textContent=t;q('ul').append(li)});
+ const [c,v]=card.querySelectorAll('.cta');c.href=BASE+'Sarisa-Cotizacion-RH.dc.html';v.href=BASE+d.u;
+ if(d.x){const a=document.createElement('a');a.className='more';a.textContent=d.x[0];a.href=BASE+d.x[1];a.target='_blank';a.rel='noopener';q('.btns').append(a)}
+ q('.x').onclick=()=>card.classList.remove('on');card.classList.add('on')}
+$('back').onclick=home;
+addEventListener('keydown',e=>{if(e.key==='Escape'){card.classList.contains('on')?card.classList.remove('on'):home()}});
+const h=location.hash.slice(1);if(S[h])go(h);
+}
+</script>
+</body>
+</html>
