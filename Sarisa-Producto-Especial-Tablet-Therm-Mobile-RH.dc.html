@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>SARISA | Tablet Therm a medida</title>
 <meta name="description" content="SARISA fabrica sistemas de poliuretano y aislamiento térmico en Monterrey desde hace más de 35 años: espuma en spray, prefabricados y servicio de aplicación."><meta property="og:type" content="website"><meta property="og:site_name" content="SARISA"><meta property="og:title" content="SARISA | Tablet Therm a medida"><meta property="og:description" content="SARISA fabrica sistemas de poliuretano y aislamiento térmico en Monterrey desde hace más de 35 años: espuma en spray, prefabricados y servicio de aplicación."><meta property="og:url" content="https://luisayalap.github.io/sarisa-demo/Sarisa-Producto-Especial-Tablet-Therm-Mobile-RH.dc.html"><meta property="og:image" content="https://luisayalap.github.io/sarisa-demo/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://luisayalap.github.io/sarisa-demo/og-image.jpg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -168,8 +169,8 @@ section[style*="padding: 130px 40px"],section[style*="padding: 150px 40px"]{padd
 [style*="grid-template-columns: 160px minmax"]{grid-template-columns:minmax(0,1fr) !important;gap:8px !important}
 [style*="grid-template-columns: 88px minmax"]{grid-template-columns:56px minmax(0,1fr) !important;gap:16px !important}
 [style*="grid-template-columns: 88px minmax"] > :first-child{width:56px !important;height:56px !important}
-[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"]{grid-template-columns:36px minmax(0,1fr) 46px !important;gap:12px !important;padding-left:12px !important;padding-right:12px !important}
-[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(3),[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(4),[style*="grid-template-columns: 44px minmax(0, 1fr) 90px 120px 90px 46px"] > :nth-child(5){display:none !important}
+[style*="90px 120px 90px 46px"]{grid-template-columns:44px minmax(0,1fr) 46px !important;gap:12px !important;padding-left:12px !important;padding-right:12px !important}
+[style*="90px 120px 90px 46px"] > :nth-child(3),[style*="90px 120px 90px 46px"] > :nth-child(4),[style*="90px 120px 90px 46px"] > :nth-child(5){display:none !important}
 h1[style*="font-size: clamp(64px"]{font-size:clamp(28px,8vw,36px) !important;max-width:none !important}
 h1[style*="font-size: clamp(48px"]{font-size:clamp(28px,8vw,36px) !important;max-width:none !important}
 h2[style*="font-size: clamp(40px"]{font-size:36px !important}
@@ -276,6 +277,15 @@ section[id]{scroll-margin-top:96px}
 @media (max-width:600px){.dt-req{padding:28px 24px}.dt-req-t{flex-direction:column;align-items:flex-start;gap:16px}.dt-req h3{font-size:24px}.dt-req .cta{display:flex !important;width:100%}.dt-req .cta>span:first-child{flex:1}}
 .dt-alt[hidden],.dt-main[hidden]{display:none !important}
 
+header > div:first-child{transition:padding .3s ease}
+@media (min-width:961px){header[data-open="true"] > div:first-child{padding-bottom:10px !important}}
+@media (max-width:360px){h2[style*="font-size: clamp(36px"],h2[style*="font-size: clamp(40px"]{font-size:30px !important}h1,h2{overflow-wrap:break-word}}
+@media (max-width:480px){.ftc-row{grid-template-columns:minmax(0,1fr);gap:4px}.ftc-b{padding:20px}.ftc-t{padding:14px 20px;font-size:18px}}
+@media (min-width:601px) and (max-width:760px){[style*="90px 120px 90px 46px"]{grid-template-columns:44px minmax(0,1fr) 120px 90px 46px !important;gap:12px !important}[style*="90px 120px 90px 46px"] > :nth-child(3){display:none !important}}
+.foamy{pointer-events:none}
+.foamy>button{pointer-events:auto}
+.foamy .foamy-pop{position:relative}
+.foamy .foamy-pop::after{content:"";position:absolute;top:0;bottom:-1px;left:100%;width:14px}
 .foamy .foamy-pop{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
 .foamy:hover .foamy-pop,.foamy:focus-within .foamy-pop{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .2s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.foamy .foamy-pop{transition:none}}
@@ -316,8 +326,8 @@ section[id]{scroll-margin-top:96px}
 <div style="position: relative; overflow: hidden; border-radius: 10px; background: #FFFFFF1A;"><img src="assets/9a2ffd000624e67f2681a845c884c32b.jpg" alt="Blocks Tablet Therm en medida especial" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
 <div style="display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px;">
 <button type="button" aria-label="Ver foto 2" style="position: relative; overflow: hidden; padding: 0; border: 2px solid #FDE063; border-radius: 10px; background: none; cursor: pointer;"><img src="assets/e863c3e54fea5ec21ff8fa0aa782c3ff.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></button>
-<button type="button" aria-label="Ver foto 3" style="position: relative; overflow: hidden; padding: 0; border: 1px solid #FFFFFF59; border-radius: 10px; background: none; cursor: pointer;"><img src="assets/3ccfbbd9b82c88f7e2bd0c05fd87c928.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></button>
-<div style="border: 1px dashed #FFFFFF8C; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #FFFFFFC7; text-align: center; padding: 8px;"><span class="pend-c">[Foto de producto]</span></div>
+<button type="button" aria-label="Ver foto 3" style="position: relative; overflow: hidden; padding: 0; border: 1px solid #FFFFFF59; border-radius: 10px; background: none; cursor: pointer;"><img src="assets/882d23967a7efa77bf3ffacd3ea37593.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></button>
+<button type="button" aria-label="Ver foto 4" style="position: relative; overflow: hidden; padding: 0; border: 1px solid #FFFFFF59; border-radius: 10px; background: none; cursor: pointer;"><img src="assets/7c8f6dbb47c24ebea49ae9ca3adf5bb3.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></button>
 </div>
 </div>
 </div>
@@ -371,7 +381,7 @@ section[id]{scroll-margin-top:96px}
 <div style="height: 1px; background: #FFFFFF59;"></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px;">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px;">
-<img src="assets/d935c02b63665e914c5df8278c447c9b.svg" alt="SARISA" style="display: block; height: 80px; width: auto; align-self: flex-start;">
+<img src="assets/2bec55db37d97bf08312d03dbce66187.svg" alt="SARISA" style="display: block; height: 80px; width: auto; align-self: flex-start;">
 <span style="font-size: 15px; font-weight: 500; line-height: 1.35; color: #FFFFFF;">Producción eficiente con desarrollo sostenible</span>
 <span style="font-size: 17px; font-weight: 500; font-style: italic; line-height: 1.35; color: #FDE063;">En Dios confiamos.</span>
 <span style="font-size: 14px; line-height: 1.5; color: #FFFFFFC7;">Oficinas en Monterrey, N.L. · <span class="pend-c">[Domicilio por confirmar]</span><br><a href="tel:+528183010079" style="color: inherit; text-decoration: none;">81 8301 0079</a> · <a href="tel:+528183011415" style="color: inherit; text-decoration: none;">81 8301 1415</a> · <a href="tel:+528183010080" style="color: inherit; text-decoration: none;">81 8301 0080</a> · <a href="tel:+528183010438" style="color: inherit; text-decoration: none;">81 8301 0438</a></span>
